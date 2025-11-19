@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamPanion - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="auth-body">
+    <div class="auth-shell">
+        <div class="auth-card">
+            <!-- Left side - Sign-up form -->
+            <div class="auth-left">
+                <div class="auth-logo">CamPanion</div>
+                <h1 class="auth-heading">Welcome!</h1>
+                <p class="auth-subtitle">
+                    CamPanion helps students connect through events, classes, and shared interests.
+                </p>
+
+                <form id="signupForm" class="signup-form">
+                    <div class="form-group">
+                        <label for="studentEmail">Student email</label>
+                        <input 
+                            type="email" 
+                            id="studentEmail" 
+                            name="studentEmail" 
+                            placeholder="name@school.edu"
+                            required
+                        />
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                        />
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="termsCheckbox" 
+                                name="terms"
+                                required
+                            />
+                            <span>I agree to the Terms of Service and Privacy Policy.</span>
+                        </label>
+                        <span class="error-message" id="termsError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create account</button>
+                </form>
+
+                <p class="auth-footer">
+                    Already have an account? <a href="#" class="auth-link">Sign in</a>
+                </p>
+            </div>
+
+            <!-- Right side - Slideshow -->
+            <div class="auth-right">
+                <div class="preview-slide is-active">
+                    <div class="slide-icon">🎉</div>
+                    <h2 class="slide-title">Find your people on campus.</h2>
+                    <p class="slide-text">Join meetups and social mixers that match your interests.</p>
+                </div>
+                <div class="preview-slide">
+                    <div class="slide-icon">📅</div>
+                    <h2 class="slide-title">Never miss what's happening.</h2>
+                    <p class="slide-text">See this week's club events and workshops at a glance.</p>
+                </div>
+                <div class="preview-slide">
+                    <div class="slide-icon">📚</div>
+                    <h2 class="slide-title">Stay on top of classes.</h2>
+                    <p class="slide-text">View today's classes and study sessions in one place.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/signup.js" defer></script>
+</body>
+</html>

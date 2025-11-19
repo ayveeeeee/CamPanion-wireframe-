@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamPanion - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">CamPanion</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <h3 class="nav-section-title">Overview</h3>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#" class="nav-item nav-item--active" data-section="dashboard">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-label">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="connections">
+                            <span class="nav-icon">👥</span>
+                            <span class="nav-label">Connections</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="events.html" class="nav-item">
+                            <span class="nav-icon">🎉</span>
+                            <span class="nav-label">Events</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="classes">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-label">Classes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="campus-life">
+                            <span class="nav-icon">🏛️</span>
+                            <span class="nav-label">Campus life</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="calendar">
+                            <span class="nav-icon">📅</span>
+                            <span class="nav-label">Calendar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="nav-item">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-label">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="friends-section">
+                <h3 class="nav-section-title">Friends</h3>
+                <ul class="friends-list">
+                    <li class="friend-item">
+                        <div class="friend-avatar">JD</div>
+                        <div class="friend-info">
+                            <div class="friend-name">Jordan Davis</div>
+                            <div class="friend-status">Same Program</div>
+                        </div>
+                    </li>
+                    <li class="friend-item">
+                        <div class="friend-avatar">SM</div>
+                        <div class="friend-info">
+                            <div class="friend-name">Sam Martinez</div>
+                            <div class="friend-status">Study Buddy</div>
+                        </div>
+                    </li>
+                    <li class="friend-item">
+                        <div class="friend-avatar">AC</div>
+                        <div class="friend-info">
+                            <div class="friend-name">Alex Chen</div>
+                            <div class="friend-status">Same Program</div>
+                        </div>
+                    </li>
+                    <li class="friend-item">
+                        <div class="friend-avatar">RK</div>
+                        <div class="friend-info">
+                            <div class="friend-name">Riley Kim</div>
+                            <div class="friend-status">Study Buddy</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-bottom">
+                <ul class="nav-list">
+                    <li>
+                        <a href="settings.html" class="nav-item">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-label">Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="logout">
+                            <span class="nav-icon">🚪</span>
+                            <span class="nav-label">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- main content -->
+        <main class="main-column">
+            <!-- Top bar / search -->
+            <div class="top-bar">
+                <div class="search-container">
+                    <input type="search" class="search-input" placeholder="Search events, classes, or people…" />
+                </div>
+                <div class="top-bar-actions">
+                    <button class="icon-button" aria-label="Notifications">🔔</button>
+                    <button class="icon-button" aria-label="Inbox">✉️</button>
+                </div>
+            </div>
+
+            <!-- Hero card -->
+            <section id="dashboard" class="hero-card">
+                <h1 class="hero-title">Find your people on campus.</h1>
+                <p class="hero-subtitle">Discover events, classes, and connections that match your interests.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Browse Events</button>
+                    <a href="#" class="link-secondary">See suggested connections</a>
+                </div>
+            </section>
+
+            <!-- Quick filters row -->
+            <div class="quick-filters">
+                <button class="filter-pill" data-filter="today">Today</button>
+                <button class="filter-pill" data-filter="this-week">This Week</button>
+                <button class="filter-pill" data-filter="study-sessions">Study Sessions</button>
+                <button class="filter-pill" data-filter="clubs">Clubs & Societies</button>
+                <button class="filter-pill" data-filter="just-for-you">Just For You</button>
+            </div>
+
+            <!-- What's happening / Events section -->
+            <section id="events" class="content-section">
+                <h2 class="section-title">What's happening</h2>
+                <div id="events-container" class="events-grid">
+                    <!-- Event cards will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Upcoming events section (main content) -->
+            <section id="upcoming-events" class="content-section">
+                <h2 class="section-title">Upcoming events</h2>
+                <div id="upcoming-events-container" class="events-grid">
+                    <!-- Upcoming event cards will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Campus life section -->
+            <section id="campus-life" class="content-section" style="display: none;">
+                <h2 class="section-title">Campus life</h2>
+                <div class="coming-soon-message">
+                    <p>Campus life page coming soon</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- right column -->
+        <aside class="right-column">
+            <!-- User summary card -->
+            <div class="user-summary-card">
+                <h3 class="greeting" id="greeting">Good morning, student 👋</h3>
+                <p class="summary-text">Here's what's on your radar today</p>
+                <div class="mini-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Events this week:</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">New connections:</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classes today -->
+            <div class="right-card">
+                <h3 class="card-title">Classes today</h3>
+                <ul class="classes-list-sidebar" id="classes-container-sidebar">
+                    <!-- Class items will be dynamically inserted here -->
+                </ul>
+            </div>
+
+            <!-- Recommended connections -->
+            <div class="right-card">
+                <h3 class="card-title">Recommended connections</h3>
+                <ul class="recommended-connections-list" id="recommended-connections-list">
+                    <!-- Recommended connections will be dynamically inserted here -->
+                </ul>
+            </div>
+        </aside>
+    </div>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
+
+
+

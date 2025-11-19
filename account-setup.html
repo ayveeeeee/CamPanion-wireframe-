@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamPanion - Account Setup</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="setup-body">
+    <div class="setup-shell">
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <span class="progress-step">1 Sign up</span>
+            <span class="progress-separator">·</span>
+            <span class="progress-step progress-step--active">2 Account setup</span>
+            <span class="progress-separator">·</span>
+            <span class="progress-step">3 Explore CamPanion</span>
+        </div>
+
+        <!-- Main Form Card -->
+        <div class="setup-card" id="setupCard">
+            <h1 class="setup-heading">Tell us about yourself so we can personalize CamPanion.</h1>
+            <p class="setup-subtitle">
+                Your answers help us recommend better events and connections. You can always change these later.
+            </p>
+
+            <form id="setupForm" class="setup-form">
+                <!-- A. BASIC IDENTITY -->
+                <section class="form-section">
+                    <h2 class="section-heading">Basic Identity</h2>
+                    
+                    <div class="form-group">
+                        <label for="displayName">What should we call you? <span class="required">*</span></label>
+                        <p class="helper-text">This is the name other students will see.</p>
+                        <input 
+                            type="text" 
+                            id="displayName" 
+                            name="displayName" 
+                            placeholder="Enter your display name"
+                            required
+                        />
+                        <span class="error-message" id="displayNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pronouns">What are your pronouns?</label>
+                        <div class="chip-group" id="pronounsGroup">
+                            <button type="button" class="chip" data-value="she/her">she / her</button>
+                            <button type="button" class="chip" data-value="he/him">he / him</button>
+                            <button type="button" class="chip" data-value="they/them">they / them</button>
+                            <button type="button" class="chip" data-value="she/they">she / they</button>
+                            <button type="button" class="chip" data-value="he/they">he / they</button>
+                            <button type="button" class="chip" data-value="prefer-not-to-say">Prefer not to say</button>
+                            <button type="button" class="chip chip-other" data-value="other">Other</button>
+                        </div>
+                        <div class="other-input-container" id="pronounsOtherContainer" style="display: none;">
+                            <input 
+                                type="text" 
+                                id="pronounsOther" 
+                                name="pronounsOther" 
+                                placeholder="Enter your pronouns"
+                            />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- B. ACADEMIC PROFILE -->
+                <section class="form-section">
+                    <h2 class="section-heading">Academic Profile</h2>
+                    
+                    <div class="form-group">
+                        <label for="program">What are you studying? <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="program" 
+                            name="program" 
+                            placeholder="e.g. Digital Experience Design"
+                            required
+                        />
+                        <span class="error-message" id="programError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">What year are you in? <span class="required">*</span></label>
+                        <div class="chip-group" id="yearGroup">
+                            <button type="button" class="chip" data-value="1st-year">1st year</button>
+                            <button type="button" class="chip" data-value="2nd-year">2nd year</button>
+                            <button type="button" class="chip" data-value="3rd-year">3rd year</button>
+                            <button type="button" class="chip" data-value="4th-year">4th+ year</button>
+                            <button type="button" class="chip" data-value="graduate">Graduate / Continuing Education</button>
+                        </div>
+                        <span class="error-message" id="yearError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campus">Which campus do you usually study at?</label>
+                        <div class="chip-group" id="campusGroup">
+                            <button type="button" class="chip" data-value="waterfront">Waterfront</button>
+                            <button type="button" class="chip" data-value="casa-loma">Casa Loma</button>
+                            <button type="button" class="chip" data-value="st-james">St. James</button>
+                            <button type="button" class="chip" data-value="online">Online / Remote</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- C. INTERESTS AND HOBBIES -->
+                <section class="form-section">
+                    <h2 class="section-heading">Interests and Hobbies</h2>
+                    
+                    <div class="form-group">
+                        <label for="interests">What are you into? <span class="required">*</span></label>
+                        <p class="helper-text">Choose as many as you like. We'll use this to suggest events and people.</p>
+                        <div class="chip-group chip-group-multi" id="interestsGroup">
+                            <button type="button" class="chip" data-value="art-design">Art & design</button>
+                            <button type="button" class="chip" data-value="gaming">Gaming & esports</button>
+                            <button type="button" class="chip" data-value="music">Music & concerts</button>
+                            <button type="button" class="chip" data-value="sports">Sports & fitness</button>
+                            <button type="button" class="chip" data-value="tech">Tech & coding</button>
+                            <button type="button" class="chip" data-value="anime">Anime & fandom</button>
+                            <button type="button" class="chip" data-value="volunteering">Volunteering & community</button>
+                            <button type="button" class="chip" data-value="food">Food & cafe hangouts</button>
+                            <button type="button" class="chip" data-value="study-groups">Study groups & academic help</button>
+                            <button type="button" class="chip" data-value="wellness">Mental health & wellness</button>
+                            <button type="button" class="chip chip-other" data-value="other">Other interests</button>
+                        </div>
+                        <div class="other-input-container" id="interestsOtherContainer" style="display: none;">
+                            <input 
+                                type="text" 
+                                id="interestsOther" 
+                                name="interestsOther" 
+                                placeholder="Enter other interests"
+                            />
+                        </div>
+                        <span class="error-message" id="interestsError"></span>
+                    </div>
+                </section>
+
+                <!-- D. GOALS AND WHAT THEY WANT FROM CAMPANION -->
+                <section class="form-section">
+                    <h2 class="section-heading">Goals and What You Want from CamPanion</h2>
+                    
+                    <div class="form-group">
+                        <label for="goals">What are you hoping to get out of CamPanion?</label>
+                        <p class="helper-text">Choose all that apply.</p>
+                        <div class="chip-group chip-group-multi" id="goalsGroup">
+                            <button type="button" class="chip" data-value="make-friends">Make new friends</button>
+                            <button type="button" class="chip" data-value="find-program">Find people in my program</button>
+                            <button type="button" class="chip" data-value="join-clubs">Join clubs and student groups</button>
+                            <button type="button" class="chip" data-value="study-buddies">Find study buddies or group project partners</button>
+                            <button type="button" class="chip" data-value="discover-events">Discover workshops and events</button>
+                            <button type="button" class="chip" data-value="stay-on-top">Stay on top of classes and schedule</button>
+                            <button type="button" class="chip" data-value="explore-campus">Explore campus life</button>
+                            <button type="button" class="chip" data-value="professional-network">Build a professional network</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whoToMeet">Who do you want to meet?</label>
+                        <div class="chip-group chip-group-multi" id="whoToMeetGroup">
+                            <button type="button" class="chip" data-value="same-year">Students in my year</button>
+                            <button type="button" class="chip" data-value="upper-year">Upper-year students or mentors</button>
+                            <button type="button" class="chip" data-value="same-program">People in the same program</button>
+                            <button type="button" class="chip" data-value="similar-hobbies">People with similar hobbies</button>
+                            <button type="button" class="chip" data-value="same-campus">People on the same campus or nearby</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- E. COMFORT LEVEL AND EVENT PREFERENCES -->
+                <section class="form-section">
+                    <h2 class="section-heading">Comfort Level and Event Preferences</h2>
+                    
+                    <div class="form-group">
+                        <label for="socialComfort">What kind of events feel comfortable for you?</label>
+                        <div class="chip-group" id="socialComfortGroup">
+                            <button type="button" class="chip" data-value="small">Small, quiet hangouts</button>
+                            <button type="button" class="chip" data-value="medium">Medium-sized meetups</button>
+                            <button type="button" class="chip" data-value="big">Big, high-energy events</button>
+                            <button type="button" class="chip" data-value="open">I'm open to anything</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timePreferences">When do you usually prefer to go to events?</label>
+                        <div class="chip-group chip-group-multi" id="timePreferencesGroup">
+                            <button type="button" class="chip" data-value="weekday-afternoon">Weekday afternoons</button>
+                            <button type="button" class="chip" data-value="weekday-evening">Weekday evenings</button>
+                            <button type="button" class="chip" data-value="weekends">Weekends</button>
+                            <button type="button" class="chip" data-value="online">Online / virtual events</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="index.html" class="btn-secondary">Back</a>
+                    <button type="submit" class="btn-primary" id="continueBtn" disabled>Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/account-setup.js" defer></script>
+</body>
+</html>
+
+
+
